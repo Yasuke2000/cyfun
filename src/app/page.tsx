@@ -1,65 +1,171 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ShieldCheck,
+  ArrowRight,
+  CheckCircle2,
+  Zap,
+  Globe,
+  FileText,
+  BarChart3,
+  Lock,
+} from "lucide-react";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+      {/* Hero */}
+      <div className="container mx-auto px-4 py-20 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 mb-6">
+          <ShieldCheck className="h-4 w-4 text-primary" />
+          <span className="text-sm font-medium text-primary">
+            NIS2 Compliance for Belgian SMEs
+          </span>
+        </div>
+
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl mx-auto">
+          CyberFundamentals{" "}
+          <span className="text-primary">Compliance Tracker</span>
+        </h1>
+
+        <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          Auto-check your Microsoft 365 tenant against Belgium&apos;s 34
+          CyFun Basic-level controls. Get instant visibility into your NIS2
+          readiness with automated scanning, guided attestations, and
+          actionable remediation guidance.
+        </p>
+
+        <div className="mt-10 flex items-center justify-center gap-4">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            Open Dashboard
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a
+            href="#features"
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium hover:bg-accent transition-colors"
+          >
+            Learn More
+          </a>
+        </div>
+
+        {/* Stats */}
+        <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
+          <div>
+            <p className="text-3xl font-bold">34</p>
+            <p className="text-sm text-muted-foreground">Controls</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold">13</p>
+            <p className="text-sm text-muted-foreground">Key Measures</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold">8</p>
+            <p className="text-sm text-muted-foreground">Fully Automated</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold">62%</p>
+            <p className="text-sm text-muted-foreground">Key Measures Auto</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Features */}
+      <div id="features" className="container mx-auto px-4 py-20">
+        <h2 className="text-2xl font-bold text-center mb-12">
+          Everything you need for CyFun compliance
+        </h2>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <FeatureCard
+            icon={<Zap className="h-5 w-5" />}
+            title="Automated M365 Scanning"
+            description="Automatically verify MFA enforcement, admin separation, patch status, logging, and anti-malware through Microsoft Graph API."
+          />
+          <FeatureCard
+            icon={<CheckCircle2 className="h-5 w-5" />}
+            title="Guided Attestations"
+            description="Step-by-step attestation workflow for manual controls with evidence upload and dual maturity scoring."
+          />
+          <FeatureCard
+            icon={<BarChart3 className="h-5 w-5" />}
+            title="Executive Dashboard"
+            description="4-level dashboard with donut charts, NIST CSF function scores, trend tracking, and gap analysis."
+          />
+          <FeatureCard
+            icon={<Globe className="h-5 w-5" />}
+            title="External Security Scans"
+            description="Free DNS security checks (SPF, DKIM, DMARC), SSL Labs grading, and Mozilla Observatory scoring."
+          />
+          <FeatureCard
+            icon={<FileText className="h-5 w-5" />}
+            title="Compliance Reports"
+            description="Export CSV reports, print-ready PDF summaries, and Statement of Applicability documents for CCB submission."
+          />
+          <FeatureCard
+            icon={<Lock className="h-5 w-5" />}
+            title="CyFun Framework v2023"
+            description="All 34 Basic-level controls mapped to NIST CSF v1.1, with key measures highlighted and remediation guidance."
+          />
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="container mx-auto px-4 py-20 text-center">
+        <div className="max-w-2xl mx-auto rounded-2xl bg-card border p-10">
+          <h2 className="text-2xl font-bold">
+            Ready to assess your compliance?
+          </h2>
+          <p className="text-muted-foreground mt-2">
+            Start with demo data, then connect your M365 tenant for real
+            automated scanning.
+          </p>
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors mt-6"
+          >
+            Launch Dashboard
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t py-8">
+        <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-primary" />
+            <span className="text-sm font-semibold">CyFun Tracker</span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            CyberFundamentals framework by CCB / SafeOnWeb Belgium &middot;
+            NIST CSF v1.1 mapping &middot; NIS2 compliance tool
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </footer>
+    </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-xl border bg-card p-6 hover:shadow-md transition-shadow">
+      <div className="rounded-lg bg-primary/10 p-2.5 w-fit mb-4 text-primary">
+        {icon}
+      </div>
+      <h3 className="font-semibold mb-2">{title}</h3>
+      <p className="text-sm text-muted-foreground leading-relaxed">
+        {description}
+      </p>
     </div>
   );
 }
